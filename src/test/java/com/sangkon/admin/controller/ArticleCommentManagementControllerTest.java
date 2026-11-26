@@ -11,6 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -89,6 +92,35 @@ class ArticleCommentManagementControllerTest {
                 .andExpect(view().name("redirect:/management/article-comments"))
                 .andExpect(redirectedUrl("/management/article-comments"));
         then(articleCommentManagementService).should().deleteArticleComment(articleCommentId);
+    }
+
+    @WithMockUser(username = "tester", roles = "MANAGER")
+    @DisplayName("[data][GET] 댓글 관리 서버 사이드 페이징 - 정상 호출")
+    @Test
+    void givenPageable_whenRequestingArticleCommentsPage_thenReturnsPagedCommentsJson() throws Exception {
+        // Given
+        ArticleCommentDto dto = createArticleCommentDto("댓글 내용");
+        Page<ArticleCommentDto> page = new PageImpl<>(List.of(dto));
+        given(articleCommentManagementService.getArticleComments(any(Pageable.class))).willReturn(page);
+
+        // When & Then
+        mvc.perform(get("/management/article-comments/page").queryParam("page", "0").queryParam("size", "10"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.content[0].id").value(dto.id()))
+                .andExpect(jsonPath("$.content[0].content").value(dto.content()));
+        then(articleCommentManagementService).should().getArticleComments(any(Pageable.class));
+    }
+
+    @WithMockUser(username = "sd4", roles = "USER")
+    @DisplayName("[view][GET] 댓글 관리 페이지 - 일반 사용자 접근 차단 (403)")
+    @Test
+    void givenRegularUser_whenRequestingArticleCommentManagement_thenReturnsForbidden() throws Exception {
+        mvc.perform(get("/management/article-comments"))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/management/article-comments/page"))
+                .andExpect(status().isForbidden());
+        then(articleCommentManagementService).shouldHaveNoInteractions();
     }
 
 

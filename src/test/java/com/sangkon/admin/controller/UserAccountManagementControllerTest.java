@@ -10,6 +10,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -87,6 +90,35 @@ class UserAccountManagementControllerTest {
                 .andExpect(view().name("redirect:/management/user-accounts"))
                 .andExpect(redirectedUrl("/management/user-accounts"));
         then(userAccountManagementService).should().deleteUserAccount(userId);
+    }
+
+    @WithMockUser(username = "tester", roles = "MANAGER")
+    @DisplayName("[data][GET] 회원 관리 서버 사이드 페이징 - 정상 호출")
+    @Test
+    void givenPageable_whenRequestingUserAccountsPage_thenReturnsPagedUserAccountsJson() throws Exception {
+        // Given
+        UserAccountDto dto = createUserAccountDto("sd4", "sd4");
+        Page<UserAccountDto> page = new PageImpl<>(List.of(dto));
+        given(userAccountManagementService.getUserAccounts(any(Pageable.class))).willReturn(page);
+
+        // When & Then
+        mvc.perform(get("/management/user-accounts/page").queryParam("page", "0").queryParam("size", "10"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.content[0].userId").value(dto.userId()))
+                .andExpect(jsonPath("$.content[0].nickname").value(dto.nickname()));
+        then(userAccountManagementService).should().getUserAccounts(any(Pageable.class));
+    }
+
+    @WithMockUser(username = "sd4", roles = "USER")
+    @DisplayName("[view][GET] 회원 관리 페이지 - 일반 사용자 접근 차단 (403)")
+    @Test
+    void givenRegularUser_whenRequestingUserAccountManagement_thenReturnsForbidden() throws Exception {
+        mvc.perform(get("/management/user-accounts"))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/management/user-accounts/page"))
+                .andExpect(status().isForbidden());
+        then(userAccountManagementService).shouldHaveNoInteractions();
     }
 
 

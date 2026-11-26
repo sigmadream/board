@@ -126,4 +126,25 @@ class ArticleCommentControllerTest {
         .should()
         .saveArticleComment(any(ArticleCommentDto.class));
   }
+
+  @WithUserDetails(value = "sdTest",
+                   setupBefore = TestExecutionEvent.TEST_EXECUTION)
+  @DisplayName("[view][POST] 댓글 등록 - 빈 댓글 입력 시 저장하지 않고 리다이렉트")
+  @Test
+  void givenBlankContent_whenSavingArticleComment_thenRedirectsWithoutSaving()
+      throws Exception {
+    // Given
+    long articleId = 1L;
+    ArticleCommentRequest invalidRequest =
+        ArticleCommentRequest.of(articleId, "   ");
+
+    // When & Then
+    mvc.perform(post("/comments/new")
+                    .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                    .content(formDataEncoder.encode(invalidRequest))
+                    .with(csrf()))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/articles/" + articleId));
+    then(articleCommentService).shouldHaveNoInteractions();
+  }
 }
