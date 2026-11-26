@@ -1,5 +1,6 @@
 package com.sangkon.bbs.domain;
 
+import com.sangkon.common.domain.AuditingFields;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;

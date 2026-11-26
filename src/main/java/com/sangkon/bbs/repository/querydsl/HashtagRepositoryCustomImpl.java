@@ -1,23 +1,26 @@
 package com.sangkon.bbs.repository.querydsl;
 
-import com.sangkon.bbs.domain.Hashtag;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import com.sangkon.bbs.domain.QHashtag;
-import org.springframework.data.jpa.repository.support.QuerydslRepositorySupport;
+import jakarta.persistence.EntityManager;
 
 import java.util.List;
 
-public class HashtagRepositoryCustomImpl extends QuerydslRepositorySupport implements HashtagRepositoryCustom {
+public class HashtagRepositoryCustomImpl implements HashtagRepositoryCustom {
 
-    public HashtagRepositoryCustomImpl() {
-        super(Hashtag.class);
+    private final JPAQueryFactory queryFactory;
+
+    public HashtagRepositoryCustomImpl(EntityManager entityManager) {
+        this.queryFactory = new JPAQueryFactory(entityManager);
     }
 
     @Override
     public List<String> findAllHashtagNames() {
         QHashtag hashtag = QHashtag.hashtag;
 
-        return from(hashtag)
+        return queryFactory
                 .select(hashtag.hashtagName)
+                .from(hashtag)
                 .fetch();
     }
 

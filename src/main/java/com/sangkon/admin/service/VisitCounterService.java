@@ -31,7 +31,7 @@ public class VisitCounterService {
                     .filter(timer -> viewEndpoints.contains(timer.getId().getTag("uri")))
                     .mapToLong(Timer::count)
                     .sum();
-        } catch (MeterNotFoundException e) {
+        } catch (MeterNotFoundException _) {
             sum = 0L;
         }
 

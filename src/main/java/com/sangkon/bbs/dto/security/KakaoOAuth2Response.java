@@ -18,7 +18,15 @@ public record KakaoOAuth2Response(Long id, LocalDateTime connectedAt, Map<String
         }
 
         public static KakaoAccount from(Map<String, Object> attributes) {
-            return new KakaoAccount(Boolean.valueOf(String.valueOf(attributes.get("profile_nickname_needs_agreement"))), Profile.from((Map<String, Object>) attributes.get("profile")), Boolean.valueOf(String.valueOf(attributes.get("has_email"))), Boolean.valueOf(String.valueOf(attributes.get("email_needs_agreement"))), Boolean.valueOf(String.valueOf(attributes.get("is_email_valid"))), Boolean.valueOf(String.valueOf(attributes.get("is_email_verified"))), String.valueOf(attributes.get("email")));
+            return new KakaoAccount(
+                    Boolean.valueOf(String.valueOf(attributes.get("profile_nickname_needs_agreement"))),
+                    Profile.from((Map<String, Object>) attributes.get("profile")),
+                    Boolean.valueOf(String.valueOf(attributes.get("has_email"))),
+                    Boolean.valueOf(String.valueOf(attributes.get("email_needs_agreement"))),
+                    Boolean.valueOf(String.valueOf(attributes.get("is_email_valid"))),
+                    Boolean.valueOf(String.valueOf(attributes.get("is_email_verified"))),
+                    attributes.get("email") != null ? String.valueOf(attributes.get("email")) : null
+            );
         }
 
         public String nickname() {

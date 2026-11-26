@@ -2,6 +2,7 @@ package com.sangkon.admin.domain;
 
 import com.sangkon.admin.domain.constant.RoleType;
 import com.sangkon.admin.domain.converter.RoleTypesConverter;
+import com.sangkon.common.domain.AuditingFields;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;

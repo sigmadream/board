@@ -76,4 +76,13 @@ class BoardApplicationTests {
                 .andExpect(redirectedUrl("/articles"));
     }
 
+    @WithUserDetails("sd4")
+    @DisplayName("존재하지 않는 게시글을 조회하면 404 에러 페이지를 반환한다.")
+    @Test
+    void givenNonexistentArticleId_whenRequestingArticle_thenReturnsNotFound() throws Exception {
+        mvc.perform(get("/articles/999999"))
+                .andExpect(status().isNotFound())
+                .andExpect(view().name("error/4xx"));
+    }
+
 }
