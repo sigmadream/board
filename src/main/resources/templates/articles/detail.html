@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="sd || sangkon han">
+    <title>게시글 페이지</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link href="/css/board.css" rel="stylesheet">
+    <link href="/css/articles/article-content.css" rel="stylesheet">
+</head>
+
+<body>
+
+<header id="header">
+    헤더 삽입부
+    <hr>
+</header>
+
+<main id="article-main" class="container py-4">
+    <div class="board-card p-4 p-md-5 mb-4">
+        <header id="article-header" class="pb-4 mb-4 border-bottom text-center">
+            <h1 class="h2 fw-bold mb-0">첫번째 글</h1>
+        </header>
+
+        <div class="row g-4">
+            <section class="col-md-4 col-lg-3 order-md-last">
+                <aside class="article-meta-card">
+                    <p class="mb-2 fw-semibold"><span id="nickname">Uno</span></p>
+                    <p class="mb-2 small text-muted"><a id="email" class="text-decoration-none text-muted" href="mailto:djkehh@gmail.com">uno@mail.com</a></p>
+                    <p class="mb-3 small text-muted">
+                        <time id="created-at" datetime="2022-01-01T00:00:00">2022-01-01</time>
+                    </p>
+                    <p class="mb-0"><span id="hashtag" class="badge hashtag-badge me-1 mb-1"><a class="text-reset">#java</a></span></p>
+                </aside>
+            </section>
+
+            <article id="article-content" class="col-md-8 col-lg-9">
+                <pre>본문</pre>
+            </article>
+        </div>
+
+        <div class="row mt-4 pt-3 border-top" id="article-buttons">
+            <form id="delete-article-form">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a class="btn btn-outline-primary px-4" role="button" id="update-article">수정</a>
+                    <button class="btn btn-outline-danger px-4" type="submit">삭제</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="board-card p-4 mb-4">
+        <section>
+            <h2 class="h5 fw-bold mb-3">댓글</h2>
+            <form class="row g-2 comment-form mb-4">
+                <input type="hidden" class="article-id">
+                <div class="col-md-10">
+                    <label for="comment-textbox" hidden>댓글</label>
+                    <textarea class="form-control comment-textbox" id="comment-textbox" placeholder="댓글을 입력하세요..." rows="3"
+                              required></textarea>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <label for="comment-submit" hidden>댓글 쓰기</label>
+                    <button class="btn btn-primary" id="comment-submit" type="submit">등록</button>
+                </div>
+            </form>
+
+            <ul id="article-comments" class="list-unstyled mb-0">
+                <li class="parent-comment comment-card">
+                    <form class="comment-delete-form">
+                        <input type="hidden" class="article-id">
+                        <div class="row align-items-start">
+                            <div class="col-md-10 col-9">
+                                <strong class="me-2">Uno</strong>
+                                <small class="text-muted">
+                                    <time>2022-01-01</time>
+                                </small>
+                                <p class="mt-2 mb-1">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br>
+                                    Lorem ipsum dolor sit amet
+                                </p>
+                            </div>
+                            <div class="col-md-2 col-3 text-end">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">삭제</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <ul class="child-comment-list">
+                        <li class="child-comment child-comment-item">
+                            <form class="comment-delete-form">
+                                <input type="hidden" class="article-id">
+                                <div class="row align-items-start">
+                                    <div class="col-md-10 col-9">
+                                        <strong class="me-2">Uno</strong>
+                                        <small class="text-muted">
+                                            <time>2022-01-01</time>
+                                        </small>
+                                        <p class="mt-1 mb-0">
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br>
+                                            Lorem ipsum dolor sit amet
+                                        </p>
+                                    </div>
+                                    <div class="col-md-2 col-3 text-end">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">삭제</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+
+                    <div class="mt-2">
+                        <details>
+                            <summary class="small text-primary" style="cursor: pointer;">답글 달기</summary>
+                            <form class="comment-form mt-2">
+                                <input type="hidden" class="article-id">
+                                <input type="hidden" class="parent-comment-id">
+                                <textarea class="form-control comment-textbox" placeholder="답글을 입력하세요..." rows="2"
+                                          required></textarea>
+                                <button class="btn btn-sm btn-primary mt-2" type="submit">답글 등록</button>
+                            </form>
+                        </details>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <nav id="pagination" aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            <li class="page-item">
+                <a class="page-link" href="#" aria-label="Previous">
+                    <span aria-hidden="true">&laquo; 이전 글</span>
+                </a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="#" aria-label="Next">
+                    <span aria-hidden="true">다음 글 &raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</main>
+
+<footer id="footer">
+    <hr>
+    푸터 삽입부
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+:root {
+    --board-bg: #f8fafc;
+    --board-surface: #ffffff;
+    --board-border: #e2e8f0;
+    --board-text: #1e293b;
+    --board-muted: #64748b;
+    --board-primary: #2563eb;
+    --board-primary-hover: #1d4ed8;
+}
+
+body {
+    background-color: var(--board-bg);
+    color: var(--board-text);
+    font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.board-header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+}
+
+.board-header .nav-link {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.board-header .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.board-header #admin {
+    color: #fbbf24 !important;
+}
+
+.board-header #admin:hover {
+    color: #fde68a !important;
+    background-color: rgba(251, 191, 36, 0.12);
+}
+
+.board-header #username {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+}
+
+.board-header #kakao-login img {
+    height: 36px;
+    width: auto;
+    border-radius: 6px;
+    vertical-align: middle;
+}
+
+.board-card {
+    background-color: var(--board-surface);
+    border: 1px solid var(--board-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.board-footer {
+    color: var(--board-muted);
+    font-size: 0.9rem;
+}
+
+.hashtag-badge {
+    background-color: #eef2ff !important;
+    color: #3730a3 !important;
+    font-weight: 500;
+    padding: 0.4em 0.7em;
+    border-radius: 999px;
+    transition: background-color 0.15s ease;
+}
+
+.hashtag-badge:hover {
+    background-color: #e0e7ff !important;
+}
+
+.hashtag-badge a {
+    text-decoration: none;
+}
+
+.pagination .page-link {
+    color: var(--board-text);
+    border-color: var(--board-border);
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+.pagination .page-link:hover {
+    background-color: #eff6ff;
+    color: var(--board-primary);
+    border-color: #bfdbfe;
+}

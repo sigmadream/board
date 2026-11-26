@@ -1,0 +1,265 @@
+body {
+    font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+}
+
+/* Top Navigation Bar */
+.main-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.main-header .nav-link {
+    color: #475569;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.main-header .nav-link:hover {
+    color: #0f172a;
+    background-color: #f1f5f9;
+}
+
+#header-nav-board {
+    color: #2563eb !important;
+    font-weight: 600;
+}
+
+#header-nav-board:hover {
+    background-color: #eff6ff !important;
+    color: #1d4ed8 !important;
+}
+
+/* Sidebar */
+.main-sidebar.sidebar-dark-info {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    box-shadow: 2px 0 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+.brand-link {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 0.9rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.brand-link .brand-image {
+    background-color: #ffffff;
+    padding: 3px;
+    margin-left: 0.25rem;
+    margin-right: 0.35rem;
+    opacity: 1 !important;
+}
+
+.brand-link .brand-text {
+    font-weight: 600 !important;
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+}
+
+.sidebar .user-panel {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    align-items: center;
+    padding-left: 0.5rem;
+}
+
+.sidebar .user-panel .user-avatar-icon {
+    color: #94a3b8;
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+.sidebar .user-panel .info a {
+    color: #f1f5f9;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.sidebar .form-control-sidebar {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border-radius: 8px 0 0 8px;
+}
+
+.sidebar .btn-sidebar {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    border-radius: 0 8px 8px 0;
+}
+
+.nav-sidebar .nav-link {
+    border-radius: 8px;
+    margin-bottom: 2px;
+    color: #cbd5e1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.sidebar-dark-info .nav-sidebar > .nav-item > .nav-link.active,
+.sidebar-dark-info .nav-treeview > .nav-item > .nav-link.active {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Sidebar Visit Counter Widget */
+.sidebar .small-box.bg-info {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+    border-radius: 12px;
+    margin: 1.25rem 0.25rem 0.5rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    overflow: hidden;
+}
+
+.sidebar .small-box .inner h3 {
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar .small-box .inner p {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* Main Content Area */
+.content-wrapper {
+    background-color: #f8fafc;
+}
+
+.content-header h1 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #0f172a;
+}
+
+.content-wrapper .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+}
+
+.content-wrapper .card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.25rem;
+}
+
+.content-wrapper .card-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #0f172a;
+}
+
+/* DataTables & Tables */
+#main-table {
+    border-color: #e2e8f0;
+}
+
+#main-table thead th,
+#main-table tfoot th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-color: #e2e8f0;
+}
+
+#main-table tbody td {
+    vertical-align: middle;
+    border-color: #f1f5f9;
+}
+
+#main-table tbody a {
+    color: #2563eb;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#main-table tbody a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.dt-buttons .btn {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border-radius: 6px !important;
+    margin-right: 4px;
+}
+
+.dt-buttons .btn:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+/* Modal */
+.modal-content {
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+}
+
+.modal-body pre {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #1e293b;
+    background-color: #f8fafc;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Footer */
+.main-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+/* Dark mode overrides */
+body.dark-mode .main-header,
+body.dark-mode .main-footer {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .content-wrapper {
+    background-color: #0f172a;
+}
+
+body.dark-mode .content-header h1,
+body.dark-mode .content-wrapper .card-title {
+    color: #f8fafc;
+}
+
+body.dark-mode .content-wrapper .card,
+body.dark-mode .content-wrapper .card-header {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .modal-body pre {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border-color: #334155;
+}

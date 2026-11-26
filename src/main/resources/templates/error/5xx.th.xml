@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<thlogic>
+  <attr sel="#header" th:replace="header :: header" />
+  <attr sel="#footer" th:replace="footer :: footer" />
+  <attr sel="#error-status" th:text="${status ?: '5XX'}" />
+  <attr sel="#error-message" th:text="'알 수 없는 에러가 발생했어요!'" />
+  <attr sel="#error-home-link" th:href="@{/articles}" />
+</thlogic>

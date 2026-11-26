@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<thlogic>
+  <attr sel="#admin-logo-link" th:href="@{/admin}" />
+  <attr sel="#user-profile" th:href="@{#}" sec:authorize="isAuthenticated()" sec:authentication="principal.nickname" />
+  <attr sel="#management-category" th:classappend="${requestURI != null and requestURI.startsWith('/management')} ? 'active'" />
+  <attr
+      sel="#article-management"
+      th:href="@{/management/articles}"
+      th:classappend="${requestURI != null and requestURI.equals('/management/articles')} ? 'active'"
+  />
+  <attr
+      sel="#article-comment-management"
+      th:href="@{/management/article-comments}"
+      th:classappend="${requestURI != null and requestURI.equals('/management/article-comments')} ? 'active'"
+  />
+  <attr
+      sel="#user-account-management"
+      th:href="@{/management/user-accounts}"
+      th:classappend="${requestURI != null and requestURI.equals('/management/user-accounts')} ? 'active'"
+  />
+  <attr sel="#admin-category" th:classappend="${requestURI != null and requestURI.startsWith('/admin')} ? 'active'" />
+  <attr
+      sel="#admin-members"
+      th:href="@{/admin/members}"
+      th:classappend="${requestURI != null and requestURI.equals('/admin/members')} ? 'active'"
+  />
+
+  <attr sel="#visit-count" th:text="${visitCount ?: 0}" />
+</thlogic>

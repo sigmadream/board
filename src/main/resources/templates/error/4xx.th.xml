@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<thlogic>
+  <attr sel="#header" th:replace="header :: header" />
+  <attr sel="#footer" th:replace="footer :: footer" />
+  <attr sel="#error-status" th:text="${status ?: '4XX'}" />
+  <attr sel="#error-message" th:text="${status == 403} ? '접근 권한이 없습니다.' : '잘못된 요청입니다.'" />
+  <attr sel="#error-home-link" th:href="@{/articles}" />
+</thlogic>

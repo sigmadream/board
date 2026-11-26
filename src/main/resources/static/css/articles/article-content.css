@@ -1,0 +1,38 @@
+#article-content > pre {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #1e293b;
+    margin-bottom: 0;
+}
+
+.article-meta-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+.comment-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.child-comment-list {
+    list-style: none;
+    padding-left: 1.5rem;
+    margin-top: 0.75rem;
+    border-left: 2px solid #e2e8f0;
+}
+
+.child-comment-item {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+}
